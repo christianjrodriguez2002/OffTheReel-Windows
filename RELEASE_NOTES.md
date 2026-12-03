@@ -2,7 +2,9 @@
 
 First release. Save videos, Shorts, playlists and whole channels from YouTube to your PC.
 
-- One OffTheReel.exe, nothing to install. It sets itself up the first time you open it
+- Install it with OffTheReel-Setup.exe, or use OffTheReel.exe on its own with nothing to install
+- The installer adds a Start menu shortcut and an uninstaller, needs no administrator rights, and supports /S for a silent install
+- It sets itself up the first time you open it
 - Paste links, drag them onto the window, or click the browser button on any YouTube page
 - Each link shows its title, channel and thumbnail before you download
 - The reel and the taskbar button fill as your downloads move along, with speed and time left

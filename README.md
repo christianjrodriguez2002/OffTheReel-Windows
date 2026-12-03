@@ -8,9 +8,14 @@ Looking for the phone version? See [OffTheReel for Android](../../../OffTheReel-
 
 ## Download
 
-Get `OffTheReel.exe` from [Releases](../../releases/latest). There's nothing to install. Put it anywhere and open it.
+From [Releases](../../releases/latest), get one of these:
+
+- `OffTheReel-Setup.exe` installs OffTheReel with a Start menu shortcut, and you can uninstall it from **Settings > Apps** like any other app. It doesn't need administrator rights.
+- `OffTheReel.exe` is the same app as a single file, with nothing to install. Put it anywhere and open it.
 
 Windows may warn you the first time because the app isn't signed. Choose **More info**, then **Run anyway**.
+
+To install without any prompts, run `OffTheReel-Setup.exe /S`. To uninstall without prompts, run `Uninstall.exe /S` from `%LOCALAPPDATA%\Programs\OffTheReel`. Uninstalling never deletes your saved videos.
 
 ## Use
 
