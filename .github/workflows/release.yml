@@ -46,14 +46,25 @@ jobs:
           echo "Version: $VERSION"
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
 
+      - name: Build the installer
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq nsis
+          makensis -DVERSION="$VERSION" -DEXE="$GITHUB_WORKSPACE/OffTheReel.exe" \
+            -DOUTFILE="$GITHUB_WORKSPACE/OffTheReel-Setup.exe" "$PROJECT_DIR/installer/OffTheReel.nsi"
+
       - uses: actions/upload-artifact@v4
         with:
-          name: OffTheReel-exe
-          path: OffTheReel.exe
+          name: OffTheReel
+          path: |
+            OffTheReel-Setup.exe
+            OffTheReel.exe
 
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ env.VERSION }}-${{ github.run_number }}
           name: OffTheReel for Windows ${{ env.VERSION }}
           body_path: RELEASE_NOTES.md
-          files: OffTheReel.exe
+          files: |
+            OffTheReel-Setup.exe
+            OffTheReel.exe
