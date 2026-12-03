@@ -4,6 +4,12 @@ Save videos, playlists and whole channels from YouTube to your PC so you always 
 
 Made by Roki Rodriguez.
 
+<img src="https://github.com/user-attachments/assets/774e5f38-f7dd-4b14-b103-e907f0514da7" alt="OffTheReel saving a video, with the reel filling, speed and time left">
+
+<img src="https://github.com/user-attachments/assets/c40233c5-a667-40c9-81d1-563827877316" alt="The Library, grouped by channel with thumbnails">
+
+<img src="https://github.com/user-attachments/assets/9c30cac5-3547-4510-85b2-14d37bddb363" alt="Settings, with the browser button" width="420">
+
 Looking for the phone version? See [OffTheReel for Android](../../../OffTheReel-Android).
 
 ## Download
