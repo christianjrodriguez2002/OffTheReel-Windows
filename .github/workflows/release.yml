@@ -1,0 +1,59 @@
+name: Build OffTheReel for Windows
+
+on:
+  push:
+    paths:
+      - 'OffTheReel-Windows.zip'
+      - 'RELEASE_NOTES.md'
+      - '.github/workflows/release.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Unzip project
+        run: |
+          rm -rf build-src && mkdir build-src
+          unzip -q OffTheReel-Windows.zip -d build-src
+          dir=$(dirname "$(find build-src -name go.mod | head -1)")
+          echo "Project folder: $dir"
+          echo "PROJECT_DIR=$dir" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+
+      - name: Build OffTheReel.exe
+        working-directory: ${{ env.PROJECT_DIR }}
+        env:
+          GOOS: windows
+          GOARCH: amd64
+          CGO_ENABLED: '0'
+        run: |
+          go get github.com/jchv/go-webview2@56598839c808
+          go mod tidy
+          go build -trimpath -ldflags "-H windowsgui -s -w" -o "$GITHUB_WORKSPACE/OffTheReel.exe" .
+
+      - name: Read the version
+        run: |
+          VERSION=$(head -1 RELEASE_NOTES.md | grep -oP '[0-9]+(\.[0-9]+)+\s*$' | tr -d ' ')
+          echo "Version: $VERSION"
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OffTheReel-exe
+          path: OffTheReel.exe
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ env.VERSION }}-${{ github.run_number }}
+          name: OffTheReel for Windows ${{ env.VERSION }}
+          body_path: RELEASE_NOTES.md
+          files: OffTheReel.exe
